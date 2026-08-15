@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Application Form</title>
+<style>
+    body {
+        font-family: "Khmer OS", Arial, sans-serif;
+        background-color: #f4f6f8;
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+
+    /* ===== Header ===== */
+    header {
+        background-color: #2c3e50;
+        color: #fff;
+        padding: 20px;
+        text-align: center;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 28px;
+    }
+
+    header p {
+        margin: 5px 0 0;
+        font-size: 14px;
+        color: #cfd8dc;
+    }
+
+    /* ===== Form Container ===== */
+    .form-container {
+        max-width: 700px;
+        margin: 30px auto;
+        background-color: #fff;
+        padding: 25px 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    fieldset {
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        margin-bottom: 25px;
+        padding: 15px 20px;
+    }
+
+    legend {
+        font-weight: bold;
+        font-size: 18px;
+        color: #2c3e50;
+        padding: 0 10px;
+    }
+
+    label {
+        display: block;
+        margin-top: 12px;
+        margin-bottom: 4px;
+        font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    input[type="number"],
+    input[type="date"],
+    input[type="file"],
+    select,
+    textarea {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid #bbb;
+        border-radius: 4px;
+        box-sizing: border-box;
+        font-size: 14px;
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    .radio-group label,
+    .checkbox-group label {
+        display: inline-block;
+        font-weight: normal;
+        margin-right: 20px;
+        margin-top: 8px;
+    }
+
+    .button-group {
+        text-align: center;
+        margin-top: 25px;
+    }
+
+    button {
+        padding: 10px 25px;
+        margin: 0 10px;
+        border: none;
+        border-radius: 5px;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    .btn-submit {
+        background-color: #27ae60;
+        color: #fff;
+    }
+
+    .btn-submit:hover {
+        background-color: #219150;
+    }
+
+    .btn-reset {
+        background-color: #e74c3c;
+        color: #fff;
+    }
+
+    .btn-reset:hover {
+        background-color: #c0392b;
+    }
+
+    .required {
+        color: red;
+    }
+
+    footer {
+        text-align: center;
+        padding: 15px;
+        font-size: 13px;
+        color: #777;
+    }
+</style>
+</head>
+<body>
+
+    <!-- ===== Header Section ===== -->
+    <header>
+        <h1>Student Application Form</h1>
+        <p>សូមបំពេញព័ត៌មានខាងក្រោមឱ្យបានត្រឹមត្រូវ និងច្បាស់លាស់</p>
+    </header>
+
+    <div class="form-container">
+        <!-- ===== Form Structure ===== -->
+        <form action="#" method="post">
+
+            <!-- ===== Personal Information Section ===== -->
+            <fieldset>
+                <legend>ព័ត៌មានផ្ទាល់ខ្លួន (Personal Information)</legend>
+
+                <label for="fullname">ឈ្មោះពេញ <span class="required">*</span></label>
+                <input type="text" id="fullname" name="fullname" placeholder="បញ្ចូលឈ្មោះពេញរបស់អ្នក" required>
+
+                <label for="password">ពាក្យសម្ងាត់ (Password) <span class="required">*</span></label>
+                <input type="password" id="password" name="password" placeholder="បង្កើតពាក្យសម្ងាត់" required>
+
+                <label for="dob">ថ្ងៃខែឆ្នាំកំណើត (Date of Birth)</label>
+                <input type="date" id="dob" name="dob">
+
+                <!-- Radio Button Group -->
+                <label>ភេទ (Gender)</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="gender" value="male" checked> ប្រុស</label>
+                    <label><input type="radio" name="gender" value="female"> ស្រី</label>
+                    <label><input type="radio" name="gender" value="other"> ផ្សេងទៀត</label>
+                </div>
+
+                <!-- File Upload Field -->
+                <label for="photo">រូបថត (Upload Photo)</label>
+                <input type="file" id="photo" name="photo" accept="image/*">
+            </fieldset>
+
+            <!-- ===== Study Information Section ===== -->
+            <fieldset>
+                <legend>ព័ត៌មានការសិក្សា (Study Information)</legend>
+
+                <label for="studentId">លេខសម្គាល់និស្សិត (Student ID)</label>
+                <input type="number" id="studentId" name="studentId" placeholder="ឧ. 20250012" min="0">
+
+                <!-- Dropdown List -->
+                <label for="major">មុខជំនាញ (Major) <span class="required">*</span></label>
+                <select id="major" name="major" required>
+                    <option value="">-- ជ្រើសរើសមុខជំនាញ --</option>
+                    <option value="cs">វិទ្យាសាស្ត្រកុំព្យូទ័រ</option>
+                    <option value="it">បច្ចេកវិទ្យាព័ត៌មាន</option>
+                    <option value="business">គ្រប់គ្រងពាណិជ្ជកម្ម</option>
+                    <option value="engineering">វិស្វកម្ម</option>
+                </select>
+
+                <!-- Checkbox Group -->
+                <label>មុខវិជ្ជាចាប់អារម្មណ៍ (Interested Subjects)</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="subjects" value="webdev"> Web Development</label>
+                    <label><input type="checkbox" name="subjects" value="database"> Database Systems</label>
+                    <label><input type="checkbox" name="subjects" value="network"> Networking</label>
+                    <label><input type="checkbox" name="subjects" value="ai"> Artificial Intelligence</label>
+                </div>
+
+                <label for="notes">មតិយោបល់បន្ថែម (Additional Notes)</label>
+                <textarea id="notes" name="notes" placeholder="សរសេរមតិយោបល់ ឬសំណើបន្ថែម..."></textarea>
+            </fieldset>
+
+            <!-- ===== Contact Information Section ===== -->
+            <fieldset>
+                <legend>ព័ត៌មានទំនាក់ទំនង (Contact Information)</legend>
+
+                <label for="email">អ៊ីមែល (Email) <span class="required">*</span></label>
+                <input type="email" id="email" name="email" placeholder="example@email.com" required>
+
+                <label for="phone">លេខទូរស័ព្ទ (Phone Number)</label>
+                <input type="text" id="phone" name="phone" placeholder="0xx-xxx-xxx">
+
+                <label for="address">អាសយដ្ឋាន (Address)</label>
+                <textarea id="address" name="address" placeholder="បញ្ចូលអាសយដ្ឋានពេញលេញ"></textarea>
+            </fieldset>
+
+            <!-- ===== Submit & Reset Buttons ===== -->
+            <div class="button-group">
+                <button type="submit" class="btn-submit">Submit</button>
+                <button type="reset" class="btn-reset">Reset</button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- ===== Footer ===== -->
+    <footer>
+        <!-- &copy; 2026 Student Application System -->
+    </footer>
+
+</body>
+</html>
